@@ -32,12 +32,27 @@ public class UserService {
 
     }
 
-    public UserDto getUserById(long id) {
+    public UserDto getUserById(Long id) {
         log.info("Getting user by id: {}" + id);
         return userRepository.findById(id)
                 .map(this::toDto)
                 .orElse(null);
 
+    }
+
+    public void updateUser(Long id, UserDto dto) {
+        log.info("Updating user with id: {}", id);
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+
+        user.setName(dto.getName());
+        user.setSurname(dto.getSurname());
+        user.setEmail(dto.getEmail());
+        user.setAddress(dto.getAddress());
+        user.setAlerting(dto.isAlerting());
+        user.setEnergyAlertingThreshold(dto.getEnergyAlertingThreshold());
+
+        userRepository.save(user);
     }
 
     private UserDto toDto(User user) {
