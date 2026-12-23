@@ -32,6 +32,14 @@ public class UserService {
 
     }
 
+    public UserDto getUserById(long id) {
+        log.info("Getting user by id: {}" + id);
+        return userRepository.findById(id)
+                .map(this::toDto)
+                .orElse(null);
+
+    }
+
     private UserDto toDto(User user) {
         return UserDto.builder()
                 .id(user.getId())
