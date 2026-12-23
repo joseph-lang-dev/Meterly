@@ -1,0 +1,40 @@
+# ===== IDE =====
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated
+.sts4-cache/
+
+# ===== Build output =====
+target/
+build/
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# ===== Maven wrapper =====
+.mvn/wrapper/maven-wrapper.jar
+
+# ===== Spring Initializr =====
+HELP.md
+
+# ===== Environment / secrets =====
+.env
+*.env
+!.env.example
+
+# ===== OS files =====
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# ===== Logs =====
+*.log
+logs/
