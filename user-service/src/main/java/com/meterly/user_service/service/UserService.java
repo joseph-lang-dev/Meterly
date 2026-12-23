@@ -16,8 +16,6 @@ public class UserService {
     }
 
     public UserDto createUser(UserDto input) {
-        log.info("Creating user: {}", input);
-
         final User createdUser = User.builder()
                 .name(input.getName())
                 .surname(input.getSurname())
@@ -33,7 +31,6 @@ public class UserService {
     }
 
     public UserDto getUserById(Long id) {
-        log.info("Getting user by id: {}" + id);
         return userRepository.findById(id)
                 .map(this::toDto)
                 .orElse(null);
@@ -41,7 +38,6 @@ public class UserService {
     }
 
     public void updateUser(Long id, UserDto dto) {
-        log.info("Updating user with id: {}", id);
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
@@ -56,7 +52,6 @@ public class UserService {
     }
 
     public void deleteUser(Long id) {
-        log.info("Deleting user with id: {}", id);
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
         userRepository.delete(user);
