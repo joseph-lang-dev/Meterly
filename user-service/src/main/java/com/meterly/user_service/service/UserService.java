@@ -2,6 +2,7 @@ package com.meterly.user_service.service;
 
 import com.meterly.user_service.dto.UserDto;
 import com.meterly.user_service.entity.User;
+import com.meterly.user_service.exception.UserNotFoundException;
 import com.meterly.user_service.repository.UserRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -39,7 +40,7 @@ public class UserService {
 
     public void updateUser(Long id, UserDto dto) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+                .orElseThrow(() -> new UserNotFoundException("User not found"));
 
         user.setName(dto.getName());
         user.setSurname(dto.getSurname());
@@ -53,7 +54,7 @@ public class UserService {
 
     public void deleteUser(Long id) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+                .orElseThrow(() -> new UserNotFoundException("User not found"));
         userRepository.delete(user);
     }
 
